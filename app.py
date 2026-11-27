@@ -14,7 +14,8 @@ STYLE = '''*{box-sizing:border-box}body{margin:0;background:#0b0d12;color:#eee9d
 
 def layout(title, description, body):
     nav=''.join(f'<a href="/{p}">{escape(label)}</a>' for p,label in NAV)
-    return f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | دوپیل خان کبیر</title><meta name="description" content="{escape(description)}"><meta name="robots" content="index,follow"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:locale" content="fa_IR"><style>{STYLE}</style></head><body><header class="top"><a class="brand" href="/">دوپیل خان کبیر</a><nav class="nav"><a href="/">خانه</a>{nav}</nav></header>{body}<footer class="footer">دوپیل خان کبیر — آفریننده یک شاهکار</footer></body></html>'''
+    verification='<meta name="google-site-verification" content="xvKbntYYIYMf_RQCJT-gEIx-0a_EXuIsnCl_6uDkQyg">'
+    return f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | دوپیل خان کبیر</title><meta name="description" content="{escape(description)}">{verification}<meta name="robots" content="index,follow"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:locale" content="fa_IR"><style>{STYLE}</style></head><body><header class="top"><a class="brand" href="/">دوپیل خان کبیر</a><nav class="nav"><a href="/">خانه</a>{nav}</nav></header>{body}<footer class="footer">دوپیل خان کبیر — آفریننده یک شاهکار</footer></body></html>'''
 
 @app.route('/')
 def home():
