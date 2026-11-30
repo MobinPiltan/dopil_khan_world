@@ -1,5 +1,11 @@
 from flask import Flask, Response, abort
 from html import escape
+@app.route('/robots.txt')
+def robots():
+    return Response(
+        'User-agent: *\nAllow: /\nSitemap: https://dopil-khan-world.onrender.com/sitemap.xml\n',
+        mimetype='text/plain'
+    )
 
 app = Flask(__name__)
 PAGES = {
