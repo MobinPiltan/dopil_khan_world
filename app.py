@@ -35,10 +35,6 @@ def page(slug):
     body=f'<main><section class="pagehero"><div class="symbol">{symbol}</div><p class="eyebrow">دنیای دوپیل خان کبیر</p><h1>{escape(title)}</h1><p>{escape(desc)}</p><a class="btn" href="/">بازگشت به خانه</a></section><section class="section"><h2>این بخش در حال گسترش است</h2><p style="text-align:center;line-height:2;color:#c2bdb5">جزئیات و روایت‌های تازه به‌زودی در این قلمرو افزوده خواهند شد.</p></section></main>'
     return layout(title,desc,body)
 
-@app.route('/robots.txt')
-def robots():
-    return Response('User-agent: *\nAllow: /\n',mimetype='text/plain')
-
 @app.route('/sitemap.xml')
 def sitemap():
     base='https://dopil-khan-world.onrender.com'
