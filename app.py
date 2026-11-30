@@ -1,13 +1,12 @@
 from flask import Flask, Response, abort
 from html import escape
+app = Flask(__name__)
 @app.route('/robots.txt')
 def robots():
     return Response(
         'User-agent: *\nAllow: /\nSitemap: https://dopil-khan-world.onrender.com/sitemap.xml\n',
         mimetype='text/plain'
     )
-
-app = Flask(__name__)
 PAGES = {
     "kingdom": ("قلمرو", "قلمرو افسانه‌ای دوپیل خان کبیر؛ سرزمینی از داستان، شکوه و خلاقیت.", "🏰"),
     "khan": ("خان کبیر", "دوپیل خان کبیر؛ آفریننده این جهان خیالی و شاهکار آن.", "👑"),
