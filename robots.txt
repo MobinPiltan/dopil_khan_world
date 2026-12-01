@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mobinpiltan.github.io/dopil_khan_world/sitemap.xml
